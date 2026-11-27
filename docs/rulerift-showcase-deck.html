@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>规则裂隙 · 六页展示</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #070b14; }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    overflow: hidden;
+    position: relative;
+    background:
+      radial-gradient(900px 420px at 100% 0%, rgba(92,225,255,0.14), transparent 60%),
+      radial-gradient(700px 380px at 0% 100%, rgba(255,77,141,0.12), transparent 55%),
+      #070b14;
+    color: #e8eef8;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .pad { padding: 0.42in 0.48in 0.38in; height: 7.5in; }
+  .kicker {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: #5ce1ff;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 42px; line-height: 1.12; margin: 0 0 10px; font-weight: 700; }
+  h2 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; font-weight: 700; }
+  p { margin: 0 0 8px; font-size: 16px; line-height: 1.45; color: #c5d0e0; }
+  .row { display: flex; gap: 0.28in; align-items: flex-start; }
+  .copy { flex: 0 0 5.7in; width: 5.7in; min-width: 0; }
+  .shot-wrap { flex: 1 1 auto; min-width: 0; }
+  .shot {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(92,225,255,0.35);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #05070d;
+    align-self: stretch;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .cap { margin-top: 6px; font-size: 12px; color: #8ea0b8; }
+  ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  li {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 7px;
+    padding-left: 14px;
+    position: relative;
+    color: #d5deea;
+  }
+  li:before {
+    content: "";
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ffd36a;
+    position: absolute; left: 0; top: 0.45em;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; font-size: 14px; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+  th { color: #8ea0b8; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; }
+  td:first-child, th:first-child { white-space: nowrap; width: 1.7in; }
+  .pair { display: flex; gap: 10px; margin-top: 10px; }
+  .card {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .card b { display: block; color: #ffd36a; font-size: 14px; margin-bottom: 4px; }
+  .card span { font-size: 14px; line-height: 1.4; color: #d5deea; }
+  .num { font-variant-numeric: tabular-nums; color: #5ce1ff; font-weight: 700; }
+  .foot {
+    position: absolute; left: 0.48in; right: 0.48in; bottom: 0.28in;
+    font-size: 12px; color: #7f90a8;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  .big {
+    background: rgba(92,225,255,0.06);
+    border: 1px solid rgba(92,225,255,0.25);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .big .n { font-size: 28px; color: #5ce1ff; font-weight: 700; }
+  .big .l { font-size: 14px; color: #d5deea; margin-top: 4px; line-height: 1.4; }
+  .warn { color: #ffb4c8; }
+  .timeline { display: flex; gap: 8px; margin-top: 16px; }
+  .step {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border-top: 3px solid #5ce1ff;
+    padding: 10px 10px 12px;
+    min-height: 1.5in;
+  }
+  .step b { display: block; font-size: 13px; color: #ffd36a; margin-bottom: 6px; }
+  .step span { font-size: 14px; line-height: 1.4; color: #d5deea; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="pad">
+    <p class="kicker">ModelScope × 盛趣 · AI造游戏第三期 · 本地</p>
+    <h1>规则裂隙</h1>
+    <p>AI 导演不聊天。它每 20 秒读你的打法，亮一张画像，再改一次场地。</p>
+    <div class="row">
+      <div class="copy">
+        <ul>
+          <li>每轮只亮一张画像。</li>
+          <li>游击风筝手、墙角堡垒、激进突击、精准点射。</li>
+          <li>六条规则，1200 帧一轮，步进 1/60。落地前 1.5 秒先写中文。</li>
+          <li>按 E 反制。护盾还在时，队友挂 EMP，攻击按 2.5 倍碎盾。</li>
+          <li>创空间地址还没有。</li>
+        </ul>
+      </div>
+      <div class="shot-wrap">
+        <div class="shot"><img src="screenshots/01-title.png" alt="标题画面"></div>
+        <p class="cap">docs/screenshots/01-title.png · 1920×1080</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <p class="kicker">导演环 · CYCLE = 1200</p>
+    <h2>四张画像，二十秒一轮</h2>
+    <div class="row">
+      <div class="copy">
+        <p>过去 20 秒收进 120 个桶。窗口满了丢最老的。画像和规则可以各看各的：画像看拉扯，规则看命中。</p>
+        <ul>
+          <li>游击风筝手 → 赏金潮，逼你进场</li>
+          <li>墙角堡垒 → 重力倒转，清出墙角</li>
+          <li>激进突击 → 镜像分身，打乱贴脸</li>
+          <li>精准点射 → 弹射壁，改掉弹道</li>
+        </ul>
+        <p class="cap">不能连着同一条规则。第 1110 帧预告，第 1200 帧才写入场地。</p>
+      </div>
+      <div class="shot-wrap">
+        <div class="shot"><img src="screenshots/02-combat-director.png" alt="战斗与雷达"></div>
+        <p class="cap">02 · 雷达写成游击风筝手，场地是弹射壁</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <p class="kicker">Rule Hack · E / 右键 / HUD 同一条</p>
+    <h2>预告里劫持，落地后翻转</h2>
+    <div class="row">
+      <div class="copy">
+        <div class="pair">
+          <div class="card">
+            <b>预告还亮着</b>
+            <span>零消耗劫持。下一条还没写进场地，就按劫持文案生效。</span>
+          </div>
+          <div class="card">
+            <b>规则已经落地</b>
+            <span>风险互换。当前规则翻成反制版。日志里能搜到「反制协议」。</span>
+          </div>
+        </div>
+        <ul>
+          <li>弹射壁翻过去叫超导折射反制。截图 03 计时还剩 7.2 秒。</li>
+          <li>另外五条反制名：零重悬浮、全域超频、代码覆写、声呐透视、赏金劫持。</li>
+          <li>单测锁的是 INVERT 和 HIJACK，不锁模型临时编的句子。</li>
+        </ul>
+      </div>
+      <div class="shot-wrap">
+        <div class="shot"><img src="screenshots/03-ally-agent-hud.png" alt="反制生效与队友面板"></div>
+        <p class="cap">03 · 超导折射反制生效，队友链在右边</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <p class="kicker">协同体 · SHATTER_MULTIPLIER = 2.5</p>
+    <h2>护盾还在，才打 2.5 倍</h2>
+    <div class="row">
+      <div class="copy">
+        <ul>
+          <li>队友自己算目标、信念、效用、行动。模式只有玩家能切：护卫、侧翼、骇入、超载。</li>
+          <li>协同超载看充能。单测把充能放在 40%，它不放。这和 EMP 不是同一个键。</li>
+          <li>执行官护盾还在时，<span class="num">empMark.multiplier = 2.5</span>，并标成可碎盾。</li>
+          <li>执行官·零：降临，血量到 72% 进力场护盾，到 36% 进裂隙过载。HUD 把第一段写成协议巡检。这两条血线没有单独的 node 断言。</li>
+        </ul>
+      </div>
+      <div class="shot-wrap">
+        <div class="shot"><img src="screenshots/04-boss-or-summary.png" alt="执行官阶段二"></div>
+        <p class="cap">04 · 阶段 II 力场护盾，横幅写 EMP 破盾 2.5x</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <p class="kicker">2026-11-27 本机重跑</p>
+    <h2>16 过，6 过，帧率没改口</h2>
+    <div class="grid2">
+      <div class="big">
+        <div class="n">16 / 16</div>
+        <div class="l">node --test tests/test_director_agent.mjs，64.1 ms，0 挂。锁遥测、选规则、四张画像、反制协议、NaN、四个模式、状态机，以及护盾 Boss 上的 2.5 倍标记。</div>
+      </div>
+      <div class="big">
+        <div class="n">6 / 6</div>
+        <div class="l">pytest tests/test_studio_server.py，0.36 秒，全过。锁页面、静态资源、预检、畸形输入不 500。导演接口仍断言旧规则 glass-cannons 和签名 102。</div>
+      </div>
+      <div class="big">
+        <div class="n">59.8 FPS</div>
+        <div class="l">无头记录还是这个数。这轮没重跑 scripts/verify_game.mjs。截图角标「本地 60FPS」是界面字，不是新测量。不写 59.9。</div>
+      </div>
+      <div class="big">
+        <div class="n">两本书</div>
+        <div class="l">浏览器六条才是对外玩法。app.py 里八条旧规则还在，工作室那 6 条把其中一条断言住了。16 条 node 不导入 app.py。</div>
+      </div>
+    </div>
+    <p class="foot">没密钥时导演不发请求。密钥不进日志、不进页面、不进 web/。</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <p class="kicker">一轮怎么转完</p>
+    <h2>0 秒进场，20 秒换场地</h2>
+    <div class="timeline">
+      <div class="step"><b>0–20 秒</b><span>120 个桶记下走位和命中。雷达只亮一张。</span></div>
+      <div class="step"><b>18.5 秒</b><span>第 1110 帧预告。按 E，零消耗劫持。</span></div>
+      <div class="step"><b>20 秒</b><span>第 1200 帧写入场地。再按 E 就翻转。</span></div>
+      <div class="step"><b>护盾阶段</b><span>力场护盾亮起后，队友挂 EMP。攻击按 2.5 倍碎盾。</span></div>
+    </div>
+    <ul>
+      <li>1.5 秒预告对第一局太短，会觉得它针对人。针对是读出来的，教程没有。</li>
+      <li>没接模型时，导演就是这套公式。设计稿仍是 160 秒、八条规则，和浏览器不是一本。</li>
+      <li class="warn">创空间地址还没有。预告片和这六页都不等于已经挂上线。</li>
+    </ul>
+    <p class="foot">规则裂隙 · 本地展示 · 步进 1/60 · 单测以 tests/test_director_agent.mjs 为准</p>
+  </div>
+</section>
+
+</body>
+</html>

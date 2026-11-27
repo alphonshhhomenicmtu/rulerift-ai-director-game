@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>规则裂隙：AI导演协议 · RuleRift</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="view" width="1280" height="720" aria-label="规则裂隙竞技场"></canvas>
+  <div class="scan" aria-hidden="true"></div>
+
+  <section id="title">
+    <div class="card title-card">
+      <p class="eyebrow">MODELSCOPE × 盛趣游戏 · AI+∞ 第三期 · AI造游戏</p>
+      <h1>规则裂隙</h1>
+      <p class="en">RULERIFT · AI DIRECTOR PROTOCOL</p>
+      <p class="lead">三波裂隙敌潮，随后直面具备力场护盾的「执行官·零」。AI 导演实时刻画你的战术画像并每 20 秒改写场地规则——按 <strong>E / 右键</strong> 发动<strong>反制协议</strong>劫持或反转规则！协同体以 <strong>Goal → Belief → Utility → Action</strong> 自主决策并释放 <strong>EMP 破盾标记（2.5x 碎盾爆发）</strong>。</p>
+      <div class="pillars">
+        <span class="pillar cyan">AI 原生玩法 · 行为画像 &amp; 规则反制 [E]</span>
+        <span class="pillar violet">Agent 工程 · 可视推理链 &amp; 2.5x 碎盾连携</span>
+        <span class="pillar mint">ModelScope Qwen 可选接入 · 60FPS 零延迟</span>
+      </div>
+      <p class="keys">WASD / 方向键移动 · 左键瞄准射击 · 空格冲刺 · <strong>E / 右键 规则反制</strong> · 1 护卫 2 侧翼 3 骇入 4 超载 (0 自主)</p>
+      <div class="actions">
+        <button id="btn-start" class="primary" type="button">接入协议 · 启动 60FPS 裂隙</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="hud" hidden>
+    <div class="topbar">
+      <div class="hpwrap">
+        <div class="hp-head">
+          <span id="hp-label">机体 100</span>
+          <span id="shield-label" class="shield-tag">护盾 0</span>
+        </div>
+        <div class="bar hp-bar">
+          <i id="hp-fill"></i>
+          <b id="shield-fill"></b>
+        </div>
+      </div>
+      <div id="wave">波次 1</div>
+      <div class="rule-wrap">
+        <div id="rulechip">规则：稳定协议</div>
+        <div class="rule-meter"><i id="rule-prog"></i></div>
+      </div>
+      <button id="btn-hack" class="hack-btn" type="button" title="按 E 或右键发动反制协议">
+        <span id="hack-label">⚡ 反制 [E] 100%</span>
+      </button>
+      <div class="score-wrap">
+        <div id="combo" hidden>×1</div>
+        <div id="score">0</div>
+      </div>
+      <div id="engine-badge" class="engine-badge">本地 60FPS</div>
+    </div>
+
+    <div id="bossbar" hidden>
+      <div class="boss-head">
+        <span id="boss-name">执行官·零 · 阶段 I</span>
+        <span id="boss-shield-hint"></span>
+      </div>
+      <div class="bar boss-hp"><i id="boss-hp-fill"></i></div>
+      <div class="bar boss-shield" id="boss-shield-wrap" hidden><i id="boss-shield-fill"></i></div>
+    </div>
+
+    <div id="banner" hidden>协议预载</div>
+
+    <aside id="director">
+      <div class="panel-head">
+        <h2>AI 导演 · 行为画像</h2>
+        <span id="dir-timer" class="pill-mini">20.0s</span>
+      </div>
+      <div class="arch-summary">
+        <span id="arch-dominant">画像：游击风筝手 25%</span>
+        <span id="dir-threat" class="threat-pill">警觉 Lv.0</span>
+      </div>
+      <div id="arch-bars" class="mini-bars">
+        <div class="mbar" data-arch="kiter"><span>游击风筝</span><div class="track"><i></i></div><em>25%</em></div>
+        <div class="mbar" data-arch="fortress"><span>墙角堡垒</span><div class="track"><i></i></div><em>25%</em></div>
+        <div class="mbar" data-arch="rusher"><span>激进突击</span><div class="track"><i></i></div><em>25%</em></div>
+        <div class="mbar" data-arch="marksman"><span>精准点射</span><div class="track"><i></i></div><em>25%</em></div>
+      </div>
+      <div id="counter-chip" class="counter-chip" hidden></div>
+      <ul id="tel">
+        <li id="tel-speed">均速 0</li>
+        <li id="tel-camp">贴角 0%</li>
+        <li id="tel-acc">命中 40%</li>
+        <li id="tel-kite">拉扯 280</li>
+        <li id="tel-dmg">承伤 0</li>
+        <li id="tel-frame">帧 0</li>
+      </ul>
+      <ol id="log"></ol>
+    </aside>
+
+    <aside id="ally">
+      <div class="panel-head">
+        <h2>协同体 AGENT · 推理链</h2>
+        <button id="btn-ally-auto" class="auto-btn" type="button" title="按 0 切回自主决策">0 自主</button>
+      </div>
+      <div class="modes">
+        <button type="button" data-ally="1">1 护卫</button>
+        <button type="button" data-ally="2">2 侧翼</button>
+        <button type="button" data-ally="3">3 骇入</button>
+        <button type="button" data-ally="4">4 超载</button>
+      </div>
+      <div id="ally-state">自主 · 护卫 · 接近</div>
+      <div class="conf">
+        <div class="row-label"><span>决策置信</span><span id="conf-val">50%</span></div>
+        <div class="bar"><i id="conf-fill"></i></div>
+      </div>
+
+      <div class="agent-card">
+        <div class="ac-row"><span class="ac-tag goal">GOAL</span><span id="ally-goal">护卫主控 · 扫描近距威胁</span></div>
+        <div class="ac-row"><span class="ac-tag belief">BELIEF</span><span id="ally-belief">威胁 0 · 射手 0 · 信标 3</span></div>
+        <div class="ac-utils" id="ally-utils">
+          <div class="ubar" data-u="guard"><span>护卫</span><div class="track"><i></i></div><em>48%</em></div>
+          <div class="ubar" data-u="flank"><span>侧翼</span><div class="track"><i></i></div><em>19%</em></div>
+          <div class="ubar" data-u="hack"><span>骇入</span><div class="track"><i></i></div><em>19%</em></div>
+          <div class="ubar" data-u="sync"><span>超载</span><div class="track"><i></i></div><em>14%</em></div>
+        </div>
+        <div class="ac-row"><span class="ac-tag action">ACTION</span><span id="ally-action">伴飞警戒 · 准备EMP标记</span></div>
+        <div id="ally-combo" class="combo-strip">EMP破盾标记就绪</div>
+      </div>
+
+      <p id="ally-reason">等待战场数据。</p>
+      <div class="sync">
+        <div class="row-label"><span>协同超载</span><span id="sync-val">0%</span></div>
+        <div class="bar sync"><i id="sync-fill"></i></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="end" hidden>
+    <div class="card">
+      <p class="eyebrow" id="end-kicker">结算</p>
+      <h1 id="end-title">信号中断</h1>
+      <p class="lead" id="end-copy"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <div class="actions">
+        <button id="btn-replay" class="primary" type="button">即时回放</button>
+        <button id="btn-again" type="button">重新接入</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="ai_director.js"></script>
+  <script src="ally_agent.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
