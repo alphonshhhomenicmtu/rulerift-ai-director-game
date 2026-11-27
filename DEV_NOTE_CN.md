@@ -4,6 +4,13 @@
 
 60 秒预告 `docs/rulerift-trailer-60s-1080p.mp4` 用的是 2026-11-27 23:28 那四张实机图，配音 `zh-CN-YunxiNeural`。口播大约 244 字，讲四张画像、E 键反制、EMP 2.5 倍破盾、执行官三段。
 
+同一份静态页已经在 GitHub Pages，能直接玩。魔搭创空间地址还没有，周一上传后再补。
+
+- 仓库：https://github.com/alphonshhhomenicmtu/rulerift-ai-director-game
+- 可玩页：https://alphonshhhomenicmtu.github.io/rulerift-ai-director-game/
+- 六页 PDF：https://alphonshhhomenicmtu.github.io/rulerift-ai-director-game/rulerift-showcase-deck.pdf
+- 60 秒预告：https://alphonshhhomenicmtu.github.io/rulerift-ai-director-game/rulerift-trailer-60s-1080p.mp4
+
 ## 量到的数
 
 - 模拟步进 `1/60` 秒。无头验证记录仍是模拟 **59.8 FPS**。这次没有重跑 `scripts/verify_game.mjs`。新截图角标写「本地 60FPS」，那是界面字。文案里不要写成 59.9，也不要写成「稳定 60 帧」。
@@ -81,4 +88,4 @@ EMP 破盾不是这个充能键。`AllyAgent.SHATTER_MULTIPLIER = 2.5`。目标�
 
 1.5 秒预告太短，第一局会觉得导演在针对人。针对是读出来的，教程没有。
 
-设计稿、HTTP 八条、浏览器六条，三处还没合成一本。周一投稿以浏览器和 `test_director_agent.mjs` 为准。八条那本要嘛删，要嘛单独标成未接入，别留在对外帖里。创空间地址还没有。
+设计稿、HTTP 八条、浏览器六条，三处还没合成一本。周一投稿以浏览器和 `test_director_agent.mjs` 为准。八条那本要嘛删，要嘛单独标成未接入，别留在对外帖里。GitHub Pages 上的是浏览器那本。创空间地址周一上传后再补。

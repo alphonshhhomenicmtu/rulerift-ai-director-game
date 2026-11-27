@@ -4,6 +4,13 @@ ModelScope 创空间启动器。浏览器里的 60fps 肉鸽由 `web/index.html`
 
 Contest: ModelScope × 盛趣 AI+∞ 第三期 AI造游戏，race 394。报名周一 2026-12-01 12:00 CST 截止，提交 18:00 CST 截止。概念帖见 `CONCEPT_POST_CN.md`，要在报名截止前发出。
 
+浏览器静态页已经挂在 GitHub Pages，能直接玩。魔搭创空间地址还没有，周一上传后再补进这篇。
+
+- 仓库：https://github.com/alphonshhhomenicmtu/rulerift-ai-director-game
+- 可玩页：https://alphonshhhomenicmtu.github.io/rulerift-ai-director-game/
+- 六页 PDF：https://alphonshhhomenicmtu.github.io/rulerift-ai-director-game/rulerift-showcase-deck.pdf
+- 60 秒预告：https://alphonshhhomenicmtu.github.io/rulerift-ai-director-game/rulerift-trailer-60s-1080p.mp4
+
 ## Run
 
 ```bash
