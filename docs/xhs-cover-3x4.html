@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>规则裂隙：AI导演协议 · 小红书封面</title>
+  <style>
+    :root {
+      --void: #05070d;
+      --cyan: #5ce1ff;
+      --mint: #7cffc4;
+      --violet: #c58aff;
+      --hot: #ff4d8d;
+      --gold: #ffd36a;
+      --ink: #eaf6ff;
+      --dim: #8aa5ba;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1080px;
+      height: 1440px;
+      overflow: hidden;
+      background: var(--void);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1440px;
+      padding: 52px 52px 44px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(92, 225, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 80% 88%, rgba(197, 138, 255, 0.14), transparent 36%),
+        linear-gradient(180deg, #07111d 0%, #05070d 48%, #070b14 100%);
+    }
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 211, 106, 0.72);
+      pointer-events: none;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(92, 225, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(92, 225, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+    }
+    .inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+    .kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .kicker span:last-child { color: var(--cyan); letter-spacing: 0.12em; }
+    h1 {
+      margin: 28px 0 0;
+      font-size: 108px;
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    h1 em {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, var(--cyan), var(--violet) 58%, var(--hot));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .full-title {
+      margin: 18px 0 0;
+      color: var(--dim);
+      font-size: 26px;
+      letter-spacing: 0.06em;
+    }
+    .stage {
+      position: relative;
+      margin-top: 28px;
+      height: 760px;
+    }
+    .shot {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgba(92, 225, 255, 0.45);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      background: #071018;
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .boss { inset: 0 0 168px 0; }
+    .boss img { object-position: center 42%; }
+    .combat {
+      right: 0;
+      bottom: 0;
+      width: 560px;
+      height: 300px;
+      border-color: rgba(255, 211, 106, 0.8);
+    }
+    .combat img { object-position: center 46%; }
+    .cap {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      padding: 6px 12px;
+      background: rgba(5, 7, 13, 0.78);
+      border: 1px solid rgba(92, 225, 255, 0.35);
+      color: var(--ink);
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+    .combat .cap { border-color: rgba(255, 211, 106, 0.55); color: var(--gold); }
+    .tags {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .tag {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      border: 1px solid rgba(92, 225, 255, 0.38);
+      background: rgba(7, 16, 28, 0.86);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .tag:nth-child(1) { color: var(--cyan); }
+    .tag:nth-child(2) { color: var(--gold); }
+    .tag:nth-child(3) { color: var(--violet); }
+    .tag:nth-child(4) { color: var(--mint); }
+    .foot {
+      margin-top: 16px;
+      color: var(--dim);
+      font-size: 20px;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid"></div>
+    <div class="inner">
+      <div class="kicker">
+        <span>MODELSCOPE × 盛趣</span>
+        <span>AI造游戏</span>
+      </div>
+      <h1>规则裂隙<em>AI导演协议</em></h1>
+      <p class="full-title">《规则裂隙：AI导演协议》</p>
+      <div class="stage">
+        <figure class="shot boss">
+          <img src="screenshots/04-boss-or-summary.png" alt="执行官·零 阶段 II 力场护盾实机画面" />
+          <figcaption class="cap">实机 · 阶段 II · 力场护盾</figcaption>
+        </figure>
+        <figure class="shot combat">
+          <img src="screenshots/02-combat-director.png" alt="波次 3 弹射壁实机画面" />
+          <figcaption class="cap">实机 · 波次 3 · 弹射壁</figcaption>
+        </figure>
+      </div>
+      <div class="tags">
+        <div class="tag">60FPS纯前端</div>
+        <div class="tag">20秒AI读走位改规则</div>
+        <div class="tag">[E]反制协议</div>
+        <div class="tag">协战Agent破盾连招</div>
+      </div>
+      <p class="foot">浏览器里能玩 · 六条场地规则 · 四张行为画像</p>
+    </div>
+  </div>
+</body>
+</html>
