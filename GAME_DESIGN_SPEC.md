@@ -1,6 +1,6 @@
 # 规则裂隙：AI导演协议 / RuleRift: AI Director Protocol
 
-Status: design lock for the engine lane (`web/`) and the headless lane (`tests/`). This file does not ship gameplay code.
+Status: the live playable build in `web/` is the 6-rule boss loop in `web/ai_director.js` and `web/game.js` (重力倒转, 弹射壁, 超频区, 镜像分身, 电磁迷雾, 赏金潮; the run is won by destroying 执行官·零). This file is the earlier 8-rule HTTP book for `app.py`. It does not lock that live loop, and it does not ship gameplay code.
 
 Contest: ModelScope × 盛趣游戏 AI+∞ 第三期「AI造游戏」race 394. Cash pool ¥40,000, 7 seats. Register closes Monday 2026-12-01 12:00 CST. Submit closes the same day 18:00 CST.
 

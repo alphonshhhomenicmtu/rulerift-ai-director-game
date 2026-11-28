@@ -358,7 +358,7 @@
    * - During Telegraph (1.5s window): HIJACK (0 HP cost, +350 score, 10s player-buffed inversion!)
    * - During Active Rule: INVERT (12 HP/shield feedback cost, Threat +1, 8s inverted rule advantage!)
    */
-  AIDirector.prototype.hackRule = function () {
+  AIDirector.prototype.hackRule = function (opts) {
     const isTelegraph = Boolean(this.pending);
     const targetRule = isTelegraph ? this.pending : this.current;
     if (!targetRule || !HACK_EFFECTS[targetRule]) {
@@ -379,9 +379,14 @@
     this.hackMaxFrames = durationFrames;
     const hpCost = isTelegraph ? 0 : 12;
     const scoreBonus = isTelegraph ? 350 : 160;
+    // Nominal invert cost is 12. The arena passes the HP actually lost after the floor at 15.
+    let hpShown = hpCost;
+    if (hpCost > 0 && opts && Number.isFinite(opts.hpDelta)) {
+      hpShown = Math.max(0, Math.round(opts.hpDelta));
+    }
     const text = (isTelegraph ? "⚡ 完美劫持 [" : "⚡ 反制协议 [") +
       RULES[targetRule] + " → " + effect.name + "]：" + this.hackActive.desc +
-      (hpCost > 0 ? "（神经反噬 -12 · 导演警觉 Lv." + this.threatLevel + "）" : "（零反噬 · 导演警觉 Lv." + this.threatLevel + "）");
+      (hpCost > 0 ? "（神经反噬 -" + hpShown + " · 导演警觉 Lv." + this.threatLevel + "）" : "（零反噬 · 导演警觉 Lv." + this.threatLevel + "）");
     this.pushLog(this.frame, text, targetRule);
     return {
       ok: true,

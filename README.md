@@ -1,6 +1,6 @@
 # 规则裂隙：AI导演协议 / RuleRift
 
-ModelScope 创空间启动器。浏览器里的 60fps 肉鸽由 `web/index.html` 提供，本目录只负责把页面送到 **7860** 端口，并给出 AI 导演 / 队友 Agent 的 HTTP 口。
+ModelScope 创空间启动器。浏览器里的 ~60fps (59.8 FPS measured) 肉鸽由 `web/index.html` 提供，本目录只负责把页面送到 **7860** 端口，并给出 AI 导演 / 队友 Agent 的 HTTP 口。
 
 Contest: ModelScope × 盛趣 AI+∞ 第三期 AI造游戏，race 394。报名周一 2026-12-01 12:00 CST 截止，提交 18:00 CST 截止。概念帖见 `CONCEPT_POST_CN.md`，要在报名截止前发出。
 

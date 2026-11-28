@@ -151,6 +151,7 @@
   let between = 0;
   let score = 0;
   let combo = 1;
+  let comboShown = 1;
   let comboT = 0;
   let shatterHits = 0;
   let kills = 0;
@@ -261,6 +262,7 @@
     between = 0;
     score = 0;
     combo = 1;
+    comboShown = 1;
     comboT = 0;
     shatterHits = 0;
     kills = 0;
@@ -479,13 +481,21 @@
     return Math.hypot(x - zone.x, y - zone.y) < r;
   }
 
+  function invertHpLoss(hp, shield, cost) {
+    let rem = cost;
+    if (shield > 0) rem -= Math.min(shield, rem);
+    if (rem <= 0) return 0;
+    const next = Math.max(Math.min(hp, 15), hp - rem);
+    return hp - next;
+  }
+
   function triggerRuleHack() {
     if (!director || (phase !== "combat" && phase !== "replay")) return null;
     if (hackCharge < 100) {
       floatText(player.x, player.y - 24, "反制充能 " + Math.floor(hackCharge) + "%", "#8aa5ba");
       return null;
     }
-    const res = director.hackRule();
+    const res = director.hackRule({ hpDelta: invertHpLoss(player.hp, player.shield, 12) });
     if (!res.ok) {
       floatText(player.x, player.y - 24, "等待规则生效", "#ffd36a");
       return res;
@@ -825,7 +835,9 @@
     kills += 1;
     const base = { chaser: 100, shooter: 150, brute: 260, boss: 3000 }[e.kind] || 80;
     const bountyMul = e.bounty ? (director && director.counterMod ? director.counterMod.bountyMul : 3) : 1;
-    const pts = Math.round(base * bountyMul * combo);
+    const comboUsed = combo;
+    const pts = Math.round(base * bountyMul * comboUsed);
+    comboShown = comboUsed;
     combo = comboT > 0 ? Math.min(8, combo + 1) : 1;
     comboT = 1.6;
     score += pts;
@@ -1106,7 +1118,10 @@
     player.iframe = Math.max(0, player.iframe - stepDt);
     player.muzzleT = Math.max(0, player.muzzleT - DT);
     comboT = Math.max(0, comboT - stepDt);
-    if (comboT === 0) combo = 1;
+    if (comboT === 0) {
+      combo = 1;
+      comboShown = 1;
+    }
     hackCharge = Math.min(100, hackCharge + 5.5 * DT);
 
     if (inp.hack) {
@@ -2179,8 +2194,8 @@
     el.wave.textContent = phase === "replay" ? "回放" : wave >= 4 ? "执行官·零" : "波次 " + wave;
     el.score.textContent = String(score);
     if (el.combo) {
-      el.combo.hidden = combo <= 1;
-      el.combo.textContent = "×" + combo;
+      el.combo.hidden = comboShown <= 1;
+      el.combo.textContent = "×" + comboShown;
     }
 
     const hacked = pub.hack && pub.hack.active;
@@ -2465,7 +2480,7 @@
       seed: runSeed,
       wave: wave,
       score: score,
-      combo: combo,
+      combo: comboShown,
       kills: kills,
       shatterHits: shatterHits,
       hackCharge: hackCharge,

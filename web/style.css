@@ -584,25 +584,51 @@ button, input { font-family: inherit; }
 
 @media (max-width: 900px) {
   .card h1 { font-size: 32px; }
-  /* Opposite corners, each capped at 30vh, so the cards cannot share a band. */
+  /* Grid rows keep the top bar, including #btn-hack, out of the side cards. */
+  #hud {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .topbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: relative;
+    z-index: 5;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  #bossbar, #banner {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: min(560px, calc(100% - 24px));
+    margin: 8px auto 0;
+    justify-self: center;
+  }
   #director, #ally {
-    width: min(300px, 92vw);
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: calc(100% - 8px);
     max-height: 30vh;
+    margin: 0 8px 8px;
     overflow-y: auto;
   }
   #director {
-    left: 12px;
-    right: auto;
-    top: auto;
-    bottom: 12px;
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
   }
   #ally {
-    left: auto;
-    right: 12px;
-    top: 88px;
-    bottom: auto;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
   }
-  .topbar { flex-wrap: wrap; }
   .score-wrap { margin-left: 0; }
 }
 
